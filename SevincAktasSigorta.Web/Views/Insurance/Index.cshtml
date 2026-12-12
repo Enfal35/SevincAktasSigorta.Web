@@ -1,0 +1,159 @@
+﻿@model System.Collections.Generic.IReadOnlyList<SevincAktasSigorta.Web.Models.InsuranceProduct>
+
+@{
+    ViewData["Title"] = "Sigorta Ürünleri";
+}
+
+<section class="catalog-hero" aria-labelledby="catalog-title">
+    <div class="container">
+        <span class="landing-eyebrow">HAYATIN HER ALANINDA</span>
+
+        <h1 id="catalog-title">
+            Hayat size ait.<br />
+            <span>Güvencesini birlikte seçelim.</span>
+        </h1>
+
+        <p>
+            Yolda, evde, işte ve hayatın içinde.
+            İhtiyaçlarınıza uygun sigorta seçeneklerini keşfedin.
+        </p>
+
+        <a href="#insurance-catalog" class="catalog-scroll">
+            Sigortaları keşfedin <span aria-hidden="true">↓</span>
+        </a>
+    </div>
+
+    <span class="catalog-decoration" aria-hidden="true"></span>
+</section>
+
+<section class="catalog-section"
+         id="insurance-catalog"
+         aria-labelledby="catalog-section-title">
+    <div class="container">
+        <div class="catalog-heading" data-reveal>
+            <div>
+                <span class="landing-eyebrow">SİGORTA ÇÖZÜMLERİMİZ</span>
+                <h2 id="catalog-section-title">Neyi güvenceye alalım?</h2>
+            </div>
+
+            <p>Bir ürün seçin, detaylarını birlikte inceleyelim.</p>
+        </div>
+
+        <div class="catalog-filters"
+             role="group"
+             aria-label="Sigorta ürünlerini kategoriye göre filtrele"
+             hidden>
+            <button type="button"
+                    class="catalog-filter is-active"
+                    data-category-filter="all"
+                    aria-pressed="true">
+                Tüm Sigortalar
+            </button>
+
+            <button type="button"
+                    class="catalog-filter"
+                    data-category-filter="vehicle"
+                    aria-pressed="false">
+                Aracım
+            </button>
+
+            <button type="button"
+                    class="catalog-filter"
+                    data-category-filter="home"
+                    aria-pressed="false">
+                Evim
+            </button>
+
+            <button type="button"
+                    class="catalog-filter"
+                    data-category-filter="health"
+                    aria-pressed="false">
+                Sağlığım
+            </button>
+
+            <button type="button"
+                    class="catalog-filter"
+                    data-category-filter="business"
+                    aria-pressed="false">
+                İş Yerim
+            </button>
+        </div>
+
+        <p class="visually-hidden"
+           id="catalog-status"
+           role="status"
+           aria-live="polite"
+           aria-atomic="true"></p>
+
+        <div class="row g-4" id="catalog-grid">
+            @foreach (var product in Model)
+            {
+                var appearance = product.Category switch
+                {
+                    "ARAÇ" => (Key: "vehicle", Symbol: "↗"),
+                    "EV" => (Key: "home", Symbol: "⌂"),
+                    "SAĞLIK" => (Key: "health", Symbol: "+"),
+                    "İŞLETME" => (Key: "business", Symbol: "▥"),
+                    _ => (Key: "other", Symbol: "◇")
+                };
+
+                <div class="col-md-6 col-lg-4"
+                     data-product-category="@appearance.Key">
+                    <div class="catalog-card-shell" data-reveal>
+                        <a class="catalog-card catalog-card--@appearance.Key"
+                           asp-controller="Insurance"
+                           asp-action="Details"
+                           asp-route-slug="@product.Slug">
+
+                            <div class="catalog-card-art" aria-hidden="true">
+                                <span class="catalog-art-ring"></span>
+                                <span class="catalog-art-symbol">
+                                    @appearance.Symbol
+                                </span>
+                                <span class="catalog-art-dot"></span>
+                            </div>
+
+                            <div class="catalog-card-body">
+                                <span class="catalog-category">
+                                    @product.Category
+                                </span>
+
+                                <h3>@product.Title</h3>
+
+                                <p>@product.Summary</p>
+
+                                <span class="catalog-card-link">
+                                    Detayları İncele
+                                    <span class="catalog-link-arrow"
+                                          aria-hidden="true">↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <p class="products-note mt-4">
+            Teminatlar, limitler, istisnalar ve sunulan hizmetler
+            seçilen ürüne ve poliçe koşullarına göre değişir.
+        </p>
+
+        <aside class="catalog-help" data-reveal>
+            <div>
+                <span class="landing-eyebrow">BİRLİKTE KARAR VERELİM</span>
+
+                <h2>Hangi sigorta size uygun?</h2>
+
+                <p>
+                    Nereden başlayacağınızdan emin değilseniz
+                    ihtiyaçlarınızı birlikte değerlendirelim.
+                </p>
+            </div>
+
+            <a href="#site-contact" class="btn btn-brand">
+                Bize Ulaşın <span aria-hidden="true">↗</span>
+            </a>
+        </aside>
+    </div>
+</section>

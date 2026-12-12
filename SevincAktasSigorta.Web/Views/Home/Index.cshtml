@@ -1,0 +1,234 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="landing-hero" aria-labelledby="landing-title">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="landing-copy">
+                    <span class="landing-eyebrow">
+                        BUGÜNÜNÜZ VE YARININIZ İÇİN
+                    </span>
+
+                    <h1 id="landing-title">
+                        Hayatı yaşayın.<br />
+                        <span>Güvenceyi birlikte düşünelim.</span>
+                    </h1>
+
+                    <p>
+                        Aracınız, eviniz, sağlığınız ve iş yeriniz.
+                        Sizin için önemli olanları dinliyor,
+                        sigorta seçeneklerini birlikte değerlendiriyoruz.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a class="btn btn-brand"
+                           asp-controller="Insurance"
+                           asp-action="Index">
+                            Sigortaları Keşfet
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                        <a class="btn btn-hero-outline"
+                           href="#nasil-calisiyoruz">
+                            Bizi Yakından Tanıyın
+                        </a>
+                    </div>
+
+                    <div class="landing-caption">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Sorularınız için karşınızda bir acente var.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="protection-scene" aria-hidden="true">
+                    <div class="scene-orbit orbit-one"></div>
+                    <div class="scene-orbit orbit-two"></div>
+
+                    <div class="scene-center">
+                        <svg viewBox="0 0 160 180"
+                             fill="none"
+                             focusable="false">
+                            <path d="M80 12 140 36v48c0 40-26 67-60 84-34-17-60-44-60-84V36L80 12Z"
+                                  fill="currentColor"
+                                  fill-opacity=".12"
+                                  stroke="currentColor"
+                                  stroke-width="5" />
+                            <path d="m52 88 19 19 38-42"
+                                  stroke="currentColor"
+                                  stroke-width="9"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                        </svg>
+
+                        <strong>İyi ki güvencedeyim.</strong>
+                        <span>Sevinç Aktaş Sigortacılık</span>
+                    </div>
+
+                    <div class="scene-label label-car">
+                        <span class="scene-icon">↗</span>
+                        <div>
+                            <strong>Yolunuz açık olsun.</strong>
+                            <small>Araç sigortaları</small>
+                        </div>
+                    </div>
+
+                    <div class="scene-label label-home">
+                        <span class="scene-icon">⌂</span>
+                        <div>
+                            <strong>Evinizde huzur olsun.</strong>
+                            <small>Konut sigortaları</small>
+                        </div>
+                    </div>
+
+                    <div class="scene-label label-health">
+                        <span class="scene-icon">+</span>
+                        <div>
+                            <strong>Önce sağlığınız.</strong>
+                            <small>Sağlık sigortaları</small>
+                        </div>
+                    </div>
+
+                    <span class="scene-spark spark-one"></span>
+                    <span class="scene-spark spark-two"></span>
+                </div>
+            </div>
+        </div>
+
+        <a href="#home-products" class="scroll-cue">
+            Keşfetmeye devam edin
+            <span aria-hidden="true">↓</span>
+        </a>
+    </div>
+</section>
+
+<section class="home-products"
+         id="home-products"
+         aria-labelledby="home-products-title">
+    <div class="container">
+        <div class="section-intro" data-reveal>
+            <span class="landing-eyebrow">HAYATIN FARKLI İHTİYAÇLARINA</span>
+
+            <h2 id="home-products-title">Size uygun bir güvence var.</h2>
+
+            <p>
+                Nereden başlayacağınızı seçin.
+                Seçenekleri anlaşılır hale getirelim.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-reveal>
+                <a class="discovery-card discovery-car"
+                   asp-controller="Insurance"
+                   asp-action="Details"
+                   asp-route-slug="kasko-sigortasi">
+                    <span class="discovery-symbol" aria-hidden="true">↗</span>
+                    <span class="discovery-category">YOLDA</span>
+                    <h3>Yeni yollar.<br />Yeni hikâyeler.</h3>
+                    <p>Aracınız için kasko seçeneklerini keşfedin.</p>
+                    <span class="discovery-link">Kaskoyu İncele →</span>
+                </a>
+            </div>
+
+            <div class="col-md-4" data-reveal>
+                <a class="discovery-card discovery-home"
+                   asp-controller="Insurance"
+                   asp-action="Details"
+                   asp-route-slug="konut-sigortasi">
+                    <span class="discovery-symbol" aria-hidden="true">⌂</span>
+                    <span class="discovery-category">EVDE</span>
+                    <h3>En güzel yer.<br />Sizin eviniz.</h3>
+                    <p>Eviniz ve eşyalarınız için seçenekleri inceleyin.</p>
+                    <span class="discovery-link">Konut Sigortasını İncele →</span>
+                </a>
+            </div>
+
+            <div class="col-md-4" data-reveal>
+                <a class="discovery-card discovery-health"
+                   asp-controller="Insurance"
+                   asp-action="Details"
+                   asp-route-slug="saglik-sigortalari">
+                    <span class="discovery-symbol" aria-hidden="true">+</span>
+                    <span class="discovery-category">HAYATTA</span>
+                    <h3>İyi hissetmek.<br />İyi yaşamak.</h3>
+                    <p>Sağlık sigortası seçeneklerini birlikte değerlendirelim.</p>
+                    <span class="discovery-link">Sağlık Sigortalarını İncele →</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-4" data-reveal>
+            <a class="btn btn-hero-outline"
+               asp-controller="Insurance"
+               asp-action="Index">
+                Tüm Sigorta Ürünleri
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="agency-story"
+         id="nasil-calisiyoruz"
+         aria-labelledby="story-title">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-5" data-reveal>
+                <span class="landing-eyebrow">BİRLİKTE DAHA ANLAŞILIR</span>
+
+                <h2 id="story-title">
+                    Sigorta karmaşık gelebilir.<br />
+                    Birlikte kolaylaştıralım.
+                </h2>
+
+                <p>
+                    Sadece fiyatı konuşmayalım. İhtiyacınızı,
+                    teminatları ve poliçe koşullarını da
+                    birlikte değerlendirelim.
+                </p>
+
+                <a href="#site-contact" class="btn btn-brand">
+                    Bizimle İletişime Geçin
+                </a>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="story-step" data-reveal>
+                    <span>01</span>
+                    <div>
+                        <h3>Önce sizi dinleyelim.</h3>
+                        <p>
+                            Neyi güvenceye almak istediğinizi ve
+                            beklentilerinizi paylaşın.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="story-step" data-reveal>
+                    <span>02</span>
+                    <div>
+                        <h3>Seçenekleri birlikte inceleyelim.</h3>
+                        <p>
+                            Teklifleri fiyatları, teminatları
+                            ve koşullarıyla değerlendirelim.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="story-step" data-reveal>
+                    <span>03</span>
+                    <div>
+                        <h3>Sorularınızı yanıtlayalım.</h3>
+                        <p>
+                            Karar vermeden önce aklınızdaki
+                            soruları açıklığa kavuşturalım.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

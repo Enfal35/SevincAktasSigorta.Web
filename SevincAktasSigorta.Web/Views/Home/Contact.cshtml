@@ -1,0 +1,168 @@
+﻿@{
+    ViewData["Title"] = "İletişim";
+
+    var address = "Fevzi Çakmak Mahallesi, 22. Sokak No:145/C, "
+        + "35860 Torbalı/İzmir, Türkiye";
+
+    var mapsUrl = "https://www.google.com/maps/search/?api=1&query="
+        + System.Uri.EscapeDataString(address);
+
+    var whatsappUrl = "https://wa.me/905525529979?text="
+        + System.Uri.EscapeDataString(
+            "Merhaba, sigorta seçenekleri hakkında bilgi almak istiyorum.");
+}
+
+<section class="catalog-hero" aria-labelledby="contact-title">
+    <div class="container">
+        <span class="landing-eyebrow">BİR MERHABA İLE BAŞLAYALIM</span>
+
+        <h1 id="contact-title">
+            Sorularınız varsa,<br />
+            <span>biz buradayız.</span>
+        </h1>
+
+        <p>
+            Sigorta ihtiyaçlarınızı birlikte değerlendirelim.
+            Bizi arayın, WhatsApp’tan yazın veya
+            Torbalı’daki ofisimizi ziyaret edin.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-brand" href="tel:+905525529979">
+                Hemen Arayın <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="btn btn-hero-outline"
+               href="@whatsappUrl"
+               target="_blank"
+               rel="noopener noreferrer">
+                WhatsApp’tan Yazın
+                <span class="visually-hidden">
+                    (yeni sekmede açılır)
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <span class="catalog-decoration" aria-hidden="true"></span>
+</section>
+
+<section class="contact-section"
+         aria-labelledby="contact-options-title">
+    <div class="container">
+        <div class="section-intro" data-reveal>
+            <span class="landing-eyebrow">SİZE NASIL ULAŞALIM?</span>
+            <h2 id="contact-options-title">İletişimde kalalım.</h2>
+            <p>Size uygun iletişim yöntemini seçin.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6" data-reveal>
+                <article class="contact-method">
+                    <span class="contact-method-label">TELEFON</span>
+
+                    <h3>Sesinizi duyalım.</h3>
+
+                    <p>
+                        Sorularınız ve teklif talepleriniz için
+                        çalışma saatlerimizde bizi arayabilirsiniz.
+                    </p>
+
+                    <a class="contact-method-link"
+                       href="tel:+905525529979">
+                        +90 552 552 99 79
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </article>
+            </div>
+
+            <div class="col-md-6" data-reveal>
+                <article class="contact-method contact-method--whatsapp">
+                    <span class="contact-method-label">WHATSAPP</span>
+
+                    <h3>Bir mesajla başlayalım.</h3>
+
+                    <p>
+                        İhtiyacınızı kısaca yazın.
+                        Çalışma saatlerimizde size dönüş yapalım.
+                    </p>
+
+                    <a class="contact-method-link"
+                       href="@whatsappUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        WhatsApp Sohbetini Aç
+                        <span aria-hidden="true">↗</span>
+                        <span class="visually-hidden">
+                            (yeni sekmede açılır)
+                        </span>
+                    </a>
+                </article>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-lg-7" data-reveal>
+                <article class="contact-office">
+                    <span class="landing-eyebrow">OFİSİMİZE BEKLERİZ</span>
+
+                    <h2>Torbalı’da yakınınızdayız.</h2>
+
+                    <p>
+                        Ofisimizden Türkiye genelindeki
+                        müşterilerimize hizmet veriyoruz.
+                    </p>
+
+                    <address>
+                        <strong>Sevinç Aktaş Sigortacılık</strong>
+                        <span>Fevzi Çakmak Mahallesi</span>
+                        <span>22. Sokak No:145/C</span>
+                        <span>Torbalı / İzmir, Türkiye</span>
+                    </address>
+
+                    <a class="btn btn-brand"
+                       href="@mapsUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Haritada Gör
+                        <span aria-hidden="true">↗</span>
+                        <span class="visually-hidden">
+                            (Google Maps, yeni sekmede açılır)
+                        </span>
+                    </a>
+                </article>
+            </div>
+
+            <div class="col-lg-5" data-reveal>
+                <article class="contact-hours">
+                    <span class="landing-eyebrow">ÇALIŞMA SAATLERİMİZ</span>
+
+                    <h2>Ne zaman ulaşabilirsiniz?</h2>
+
+                    <dl class="contact-hours-list">
+                        <div>
+                            <dt>Pazartesi–Cuma</dt>
+                            <dd>08.30–18.00</dd>
+                        </div>
+
+                        <div>
+                            <dt>Cumartesi</dt>
+                            <dd>09.00–15.00</dd>
+                        </div>
+
+                        <div>
+                            <dt>Pazar</dt>
+                            <dd>Kapalı</dd>
+                        </div>
+                    </dl>
+
+                    <p class="contact-hours-note">
+                        Çalışma saatleri dışında da WhatsApp’tan
+                        mesaj bırakabilirsiniz. Mesajınızı çalışma
+                        saatlerimizde yanıtlayalım.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>

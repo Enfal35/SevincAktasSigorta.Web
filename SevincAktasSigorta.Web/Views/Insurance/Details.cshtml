@@ -1,0 +1,199 @@
+﻿@model SevincAktasSigorta.Web.Models.InsuranceProduct
+
+@{
+    ViewData["Title"] = Model.Title;
+
+    var appearance = Model.Category switch
+    {
+        "ARAÇ" => (Key: "vehicle", Symbol: "↗"),
+        "EV" => (Key: "home", Symbol: "⌂"),
+        "SAĞLIK" => (Key: "health", Symbol: "+"),
+        "İŞLETME" => (Key: "business", Symbol: "▥"),
+        _ => (Key: "other", Symbol: "◇")
+    };
+}
+
+<div class="insurance-detail insurance-detail--@appearance.Key">
+    <section class="detail-hero" aria-labelledby="detail-title">
+        <div class="container">
+            <nav aria-label="İçerik yolu" class="mb-5">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a asp-controller="Home" asp-action="Index">
+                            Ana Sayfa
+                        </a>
+                    </li>
+
+                    <li class="breadcrumb-item">
+                        <a asp-controller="Insurance" asp-action="Index">
+                            Sigorta Ürünleri
+                        </a>
+                    </li>
+
+                    <li class="breadcrumb-item active"
+                        aria-current="page">
+                        @Model.Title
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8 detail-hero-copy">
+                    <span class="landing-eyebrow">
+                        @Model.Category · SİGORTA ÇÖZÜMLERİ
+                    </span>
+
+                    <h1 id="detail-title">@Model.Title</h1>
+
+                    <p>@Model.Summary</p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#detail-contact" class="btn btn-brand">
+                            Birlikte Değerlendirelim
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                        <a href="#detail-topics"
+                           class="btn btn-hero-outline">
+                            Detayları Keşfet
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="detail-emblem" aria-hidden="true">
+                        <span class="detail-emblem-ring"></span>
+                        <span class="detail-emblem-symbol">
+                            @appearance.Symbol
+                        </span>
+                        <span class="detail-emblem-dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="detail-content"
+             id="detail-topics"
+             aria-labelledby="detail-topics-title">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-8">
+                    <div class="detail-section-heading" data-reveal>
+                        <span class="landing-eyebrow">
+                            ÖNCE İHTİYACINIZI ANLAYALIM
+                        </span>
+
+                        <h2 id="detail-topics-title">
+                            Doğru sorularla başlayalım.
+                        </h2>
+
+                        <p>
+                            @Model.Title seçeneklerini değerlendirirken
+                            aşağıdaki konuları birlikte ele alabiliriz.
+                        </p>
+                    </div>
+
+                    @{
+                        var topicNumber = 0;
+                    }
+
+                    @foreach (var topic in Model.DiscussionTopics)
+                    {
+                        topicNumber++;
+
+                        <article class="detail-topic-card" data-reveal>
+                            <span class="detail-topic-number"
+                                  aria-hidden="true">
+                                @topicNumber.ToString("00")
+                            </span>
+
+                            <h3>@topic</h3>
+
+                            <span class="detail-topic-mark"
+                                  aria-hidden="true">↗</span>
+                        </article>
+                    }
+
+                    <section class="detail-explanation"
+                             aria-labelledby="detail-explanation-title"
+                             data-reveal>
+                        <h2 id="detail-explanation-title">
+                            Teklifleri nasıl değerlendirelim?
+                        </h2>
+
+                        <p>
+                            Fiyatın yanında sunulan teminatları,
+                            limitleri, varsa muafiyetleri ve kapsam
+                            dışındaki durumları da inceleyelim.
+                            Karar vermeden önce sorularınızı yanıtlayalım.
+                        </p>
+
+                        <div class="detail-notice">
+                            <strong>Poliçe koşullarını inceleyin.</strong>
+
+                            <p>
+                                Bu sayfa genel bilgilendirme amaçlıdır.
+                                Teminatlar, limitler, istisnalar ve
+                                hizmetler seçilen ürüne ve poliçe
+                                koşullarına göre değişir.
+                            </p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-lg-4 detail-sidebar">
+                    <aside class="detail-contact-card"
+                           id="detail-contact"
+                           aria-labelledby="detail-contact-title">
+                        <span class="landing-eyebrow">
+                            YANINIZDAYIZ
+                        </span>
+
+                        <h2 id="detail-contact-title">
+                            Sorularınızı birlikte yanıtlayalım.
+                        </h2>
+
+                        <p>
+                            @Model.Title hakkında bilgi almak için
+                            bizimle iletişime geçin.
+                        </p>
+
+                        <ul class="detail-contact-list">
+                            <li>İhtiyaçlarınızı paylaşın.</li>
+                            <li>Seçenekleri birlikte değerlendirelim.</li>
+                            <li>Poliçe koşullarını açıklığa kavuşturalım.</li>
+                        </ul>
+
+                        <a href="#site-contact" class="btn btn-brand">
+                            İletişime Geçin
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                        <small>
+                            Bu sayfa üzerinden poliçe satın alınmaz.
+                            Teklif için acentemizle görüşebilirsiniz.
+                        </small>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="detail-return" data-reveal>
+                <div>
+                    <span class="landing-eyebrow">
+                        DİĞER İHTİYAÇLARINIZ İÇİN
+                    </span>
+
+                    <h2>Diğer sigorta seçeneklerini keşfedin.</h2>
+                </div>
+
+                <a class="btn btn-hero-outline"
+                   asp-controller="Insurance"
+                   asp-action="Index">
+                    Tüm Sigortalar
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>

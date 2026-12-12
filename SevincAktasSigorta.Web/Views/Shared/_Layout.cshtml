@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Sevinç Aktaş Sigortacılık</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
+            <div class="container">
+                <a class="navbar-brand brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    <img class="brand-logo"
+                         src="~/images/sevinc-aktas-logo.png"
+                         asp-append-version="true"
+                         alt="Sevinç Aktaş Sigortacılık — Ana Sayfa" />
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Menüyü aç veya kapat">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Ana Sayfa
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="About">
+                                Hakkımızda
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Insurance"
+                               asp-action="Index">
+                                Sigorta Ürünleri
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Faq">
+                                SSS
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Contact">
+                                İletişim
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-brand"
+                               asp-controller="Home"
+                               asp-action="Contact">
+                                Bize Ulaşın
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer" id="site-contact">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-6">
+                    <a class="footer-brand"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Sevinç Aktaş Sigortacılık
+                    </a>
+
+                    <p class="footer-description">
+                        Hayatınız, sevdikleriniz ve sahip olduklarınız için
+                        sigorta seçeneklerini birlikte değerlendirelim.
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h2 class="footer-heading">Sayfalar</h2>
+
+                    <a class="footer-link"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Ana Sayfa
+                    </a>
+
+                    <a class="footer-link"
+                       asp-controller="Home"
+                       asp-action="About">
+                        Hakkımızda
+                    </a>
+
+                    <a class="footer-link"
+                       asp-controller="Insurance"
+                       asp-action="Index">
+                        Sigorta Ürünleri
+                    </a>
+
+                    <a class="footer-link"
+                       asp-controller="Home"
+                       asp-action="Contact">
+                        İletişim
+                    </a>
+                    <a class="footer-link"
+                       asp-controller="Home"
+                       asp-action="Faq">
+                        Sık Sorulan Sorular
+                    </a>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h2 class="footer-heading">İletişim</h2>
+
+                    <a class="footer-link" href="tel:+905525529979">
+                        +90 552 552 99 79
+                    </a>
+
+                    <a class="footer-link"
+                       href="https://wa.me/905525529979"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        WhatsApp’tan Yazın
+                        <span class="visually-hidden">
+                            (yeni sekmede açılır)
+                        </span>
+                    </a>
+
+                    <address class="footer-address">
+                        Fevzi Çakmak Mahallesi<br />
+                        22. Sokak No:145/C<br />
+                        35860 Torbalı / İzmir
+                    </address>
+
+                    <a class="footer-link"
+                       asp-controller="Home"
+                       asp-action="Contact">
+                        Adres ve Çalışma Saatleri →
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    © @DateTime.Now.Year Sevinç Aktaş Sigortacılık.
+                    Tüm hakları saklıdır.
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

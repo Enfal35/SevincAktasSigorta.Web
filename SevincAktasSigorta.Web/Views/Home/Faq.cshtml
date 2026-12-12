@@ -1,0 +1,253 @@
+﻿@{
+    ViewData["Title"] = "Sık Sorulan Sorular";
+}
+
+<section class="catalog-hero" aria-labelledby="faq-title">
+    <div class="container">
+        <span class="landing-eyebrow">AKLINIZDA SORU KALMASIN</span>
+
+        <h1 id="faq-title">
+            Siz sorun.<br />
+            <span>Birlikte açıklığa kavuşturalım.</span>
+        </h1>
+
+        <p>
+            Acentemiz, teklif süreci ve iletişim
+            hakkında sık sorulan soruları yanıtladık.
+        </p>
+
+        <a href="#faq-questions" class="catalog-scroll">
+            Soruları inceleyin <span aria-hidden="true">↓</span>
+        </a>
+    </div>
+
+    <span class="catalog-decoration" aria-hidden="true"></span>
+</section>
+
+<section class="faq-section"
+         id="faq-questions"
+         aria-labelledby="faq-questions-title">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-4" data-reveal>
+                <span class="landing-eyebrow">SIK SORULAN SORULAR</span>
+
+                <h2 id="faq-questions-title" class="faq-heading">
+                    Aradığınız cevap burada olabilir.
+                </h2>
+
+                <p class="faq-description">
+                    Sorunuzun yanıtını bulamadıysanız
+                    bizimle doğrudan iletişime geçebilirsiniz.
+                </p>
+
+                <a class="btn btn-brand"
+                   asp-controller="Home"
+                   asp-action="Contact">
+                    Bize Ulaşın
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="accordion faq-accordion" id="faqAccordion">
+
+                    <div class="accordion-item" data-reveal>
+                        <h3 class="accordion-header" id="faqHeadingOne">
+                            <button class="accordion-button"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqAnswerOne"
+                                    aria-expanded="true"
+                                    aria-controls="faqAnswerOne">
+                                Hangi bölgelere hizmet veriyorsunuz?
+                            </button>
+                        </h3>
+
+                        <div id="faqAnswerOne"
+                             class="accordion-collapse collapse show"
+                             aria-labelledby="faqHeadingOne"
+                             data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                İzmir Torbalı’daki ofisimizden Türkiye
+                                genelindeki müşterilerimize hizmet
+                                veriyoruz. Telefon veya WhatsApp
+                                üzerinden bizimle iletişime geçebilirsiniz.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-reveal>
+                        <h3 class="accordion-header" id="faqHeadingTwo">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqAnswerTwo"
+                                    aria-expanded="false"
+                                    aria-controls="faqAnswerTwo">
+                                Sigorta teklifi için nasıl ulaşabilirim?
+                            </button>
+                        </h3>
+
+                        <div id="faqAnswerTwo"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingTwo"
+                             data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <a href="tel:+905525529979">
+                                    +90 552 552 99 79
+                                </a>
+                                numaramızdan bizi arayabilir, aynı
+                                numaraya WhatsApp üzerinden yazabilir
+                                veya ofisimizi ziyaret edebilirsiniz.
+                                Önce ihtiyacınızı dinleyip teklif
+                                sürecini birlikte değerlendirelim.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-reveal>
+                        <h3 class="accordion-header" id="faqHeadingThree">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqAnswerThree"
+                                    aria-expanded="false"
+                                    aria-controls="faqAnswerThree">
+                                Farklı şirketlerin tekliflerini
+                                karşılaştırabilir miyim?
+                            </button>
+                        </h3>
+
+                        <div id="faqAnswerThree"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingThree"
+                             data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Evet. Doğrudan yetkili acenteliklerimiz
+                                ve iş ortaklarımız aracılığıyla
+                                ulaşabildiğimiz teklifleri birlikte
+                                değerlendirebiliriz. Teklif alınabilen
+                                şirketler ve ürünler talebinize göre
+                                değişebilir.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-reveal>
+                        <h3 class="accordion-header" id="faqHeadingFour">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqAnswerFour"
+                                    aria-expanded="false"
+                                    aria-controls="faqAnswerFour">
+                                Hangi şirketlerin doğrudan yetkili
+                                acentesisiniz?
+                            </button>
+                        </h3>
+
+                        <div id="faqAnswerFour"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingFour"
+                             data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Sompo ve Mapfre’nin doğrudan yetkili
+                                acentesiyiz. Diğer sigorta
+                                şirketlerinden iş ortaklarımız
+                                aracılığıyla teklif alabiliyoruz.
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="accordion-item" data-reveal>
+                        <h3 class="accordion-header" id="faqHeadingSix">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqAnswerSix"
+                                    aria-expanded="false"
+                                    aria-controls="faqAnswerSix">
+                                Evcil hayvan sigortası da
+                                sunuyor musunuz?
+                            </button>
+                        </h3>
+
+                        <div id="faqAnswerSix"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingSix"
+                             data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Evet, evcil hayvan sigortası için de
+                                bize ulaşabilirsiniz. Uygun ürün
+                                seçeneklerini ve başvuru koşullarını
+                                birlikte değerlendirelim.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-reveal>
+                        <h3 class="accordion-header" id="faqHeadingSeven">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqAnswerSeven"
+                                    aria-expanded="false"
+                                    aria-controls="faqAnswerSeven">
+                                Poliçe sonrasında hasar sürecinde
+                                destek veriyor musunuz?
+                            </button>
+                        </h3>
+
+                        <div id="faqAnswerSeven"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingSeven"
+                             data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Evet. Hasar bildirimi ve süreç
+                                takibinde destek oluyor, ilgili
+                                sigorta şirketiyle iletişim
+                                konusunda yardımcı oluyoruz.
+                                Hasarın değerlendirilmesi ve ödeme
+                                kararı ilgili sigorta şirketi
+                                tarafından poliçe koşullarına
+                                göre verilir.
+                            </div>
+                        </div>
+                    </div>
+
+                  
+
+                    <div class="accordion-item" data-reveal>
+                        <h3 class="accordion-header" id="faqHeadingNine">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqAnswerNine"
+                                    aria-expanded="false"
+                                    aria-controls="faqAnswerNine">
+                                Bu siteden doğrudan poliçe
+                                satın alabilir miyim?
+                            </button>
+                        </h3>
+
+                        <div id="faqAnswerNine"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingNine"
+                             data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Bu site üzerinden doğrudan ödeme
+                                veya poliçe satın alma işlemi
+                                yapılmaz. Ürünler hakkında bilgi
+                                alabilir, teklif için acentemizle
+                                iletişime geçebilirsiniz.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
