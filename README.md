@@ -1,0 +1,1 @@
+# SevincAktasSigorta.Web
